@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quién soy — Softmercio</title>
+<meta name="description" content="Soy César, el desarrollador detrás de Softmercio. Creo páginas web, apps móviles y sistemas a la medida con ayuda de IA para negocios en Puebla y todo México.">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* ---- página "Quién soy": mismo lenguaje visual que el inicio ---- */
+  .about-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(45% 55% at 28% 38%, color-mix(in srgb, var(--c1) 22%, transparent), transparent 70%),
+      radial-gradient(45% 55% at 78% 70%, color-mix(in srgb, var(--c2) 16%, transparent), transparent 70%),
+      #000}
+  .page{position:relative;z-index:2}
+  .wrap{width:min(1120px,100% - 2*var(--pad));margin-inline:auto}
+
+  .me{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(32px,6vw,88px);min-height:100svh;padding:120px 0 80px}
+  .me-photo{position:relative;aspect-ratio:4/5;border-radius:32px;overflow:hidden;
+    box-shadow:var(--edge),0 0 0 1px rgba(255,255,255,.06),0 50px 100px -40px color-mix(in srgb, var(--c1) 55%, transparent)}
+  .me-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;transform:scale(1.04);transition:transform 1.4s var(--ease)}
+  .in .me-photo img{transform:none}
+  .me-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.55))}
+  .me-tag{position:absolute;left:18px;bottom:18px;z-index:1;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:980px;font-size:13px;letter-spacing:-.01em;
+    background:rgba(28,28,30,.6);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:var(--edge)}
+  .me-tag i{width:8px;height:8px;border-radius:50%;background:#30d158;box-shadow:0 0 10px #30d158}
+
+  .me-kicker{font-size:clamp(19px,1.6vw,21px);font-weight:600;color:var(--c1);margin-bottom:8px}
+  .me h1{font-family:var(--display);font-weight:700;font-size:clamp(48px,7vw,96px);line-height:1.02;letter-spacing:-.045em}
+  .me h1 .grad{display:inline-block;margin-top:.15em;font-size:.56em;line-height:1.08;letter-spacing:-.035em;background:linear-gradient(100deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .me-lead{margin-top:22px;max-width:34ch;font-size:clamp(21px,1.9vw,26px);line-height:1.28;letter-spacing:-.015em;color:var(--muted);font-weight:500}
+  .me-lead b{color:var(--text);font-weight:600}
+  .me-facts{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0;list-style:none}
+  .me-facts li{padding:8px 14px;border-radius:980px;font-size:14px;letter-spacing:-.01em;background:rgba(255,255,255,.07);box-shadow:var(--edge)}
+  .me-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:32px}
+
+  .block{padding:clamp(80px,12vw,140px) 0}
+  .block-head{max-width:760px;margin-bottom:48px}
+  .block-head .kicker{font-size:17px;font-weight:600;color:var(--c1);margin-bottom:10px}
+  .block-head h2{font-family:var(--display);font-weight:700;font-size:clamp(40px,5.5vw,72px);line-height:1.05;letter-spacing:-.04em}
+  .block-head p{margin-top:16px;font-size:clamp(19px,1.6vw,21px);color:var(--muted);font-weight:500;max-width:46ch}
+
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .tile{padding:30px 26px;border-radius:28px;background:var(--glass);box-shadow:var(--edge),0 30px 60px -30px rgba(0,0,0,.8);
+    -webkit-backdrop-filter:blur(30px) saturate(160%);backdrop-filter:blur(30px) saturate(160%);transition:transform .45s var(--spring)}
+  .tile:hover{transform:translateY(-4px)}
+  .tile svg{width:34px;height:34px;fill:none;stroke:var(--c1);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .tile:nth-child(2) svg{stroke:color-mix(in srgb, var(--c1) 50%, var(--c2))}
+  .tile:nth-child(3) svg{stroke:color-mix(in srgb, var(--c1) 25%, var(--c2))}
+  .tile:nth-child(4) svg{stroke:var(--c2)}
+  .tile h3{margin:22px 0 8px;font-family:var(--display);font-size:24px;font-weight:600;letter-spacing:-.02em}
+  .tile p{font-size:16px;line-height:1.45;color:var(--muted)}
+
+  .values{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px)}
+  .value .n{display:block;font-family:var(--display);font-size:clamp(44px,5vw,64px);font-weight:700;letter-spacing:-.04em;line-height:1;
+    background:linear-gradient(100deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .value h3{margin:16px 0 8px;font-size:21px;font-weight:600;letter-spacing:-.02em}
+  .value p{color:var(--muted)}
+
+  .project{display:grid;grid-template-columns:1.1fr .9fr;gap:0;border-radius:32px;overflow:hidden;background:var(--glass-strong);
+    box-shadow:var(--edge),0 40px 80px -40px rgba(0,0,0,.9);-webkit-backdrop-filter:blur(30px) saturate(160%);backdrop-filter:blur(30px) saturate(160%)}
+  .project-copy{padding:clamp(30px,4vw,56px)}
+  .project-copy .kicker{font-size:15px;font-weight:600;color:#30d158;margin-bottom:10px}
+  .project-copy h3{font-family:var(--display);font-size:clamp(36px,4vw,56px);font-weight:700;letter-spacing:-.04em;line-height:1.05}
+  .project-copy > p{margin-top:14px;font-size:19px;color:var(--muted);font-weight:500}
+  .project-copy ul{display:grid;gap:8px;margin:22px 0 28px;padding:0;list-style:none}
+  .project-copy li{display:flex;gap:10px;align-items:baseline}
+  .project-copy li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:#30d158;transform:translateY(-2px)}
+  .project-art{position:relative;display:grid;place-items:center;min-height:340px;
+    background:radial-gradient(60% 60% at 50% 45%, rgba(48,209,88,.28), transparent 70%),linear-gradient(160deg,#0b1f17,#050807)}
+  .plate{position:relative;width:min(240px,60%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 45%,#2a3b33,#141c18 70%);box-shadow:0 30px 60px -20px #000,inset 0 2px 0 rgba(255,255,255,.08)}
+  .plate::before{content:"";position:absolute;inset:-22px;border:2px solid rgba(48,209,88,.7);border-radius:28px;clip-path:polygon(0 0,22% 0,22% 4%,4% 4%,4% 22%,0 22%,0 78%,4% 78%,4% 96%,22% 96%,22% 100%,78% 100%,78% 96%,96% 96%,96% 78%,100% 78%,100% 22%,96% 22%,96% 4%,78% 4%,78% 0,100% 0,100% 100%,0 100%)}
+  .scan{position:absolute;left:12%;right:12%;height:2px;top:20%;background:linear-gradient(90deg,transparent,#30d158,transparent);box-shadow:0 0 18px #30d158;animation:scan 2.8s var(--ease) infinite alternate}
+  @keyframes scan{to{top:78%}}
+  .kcal{position:absolute;right:16px;bottom:16px;padding:10px 14px;border-radius:16px;font-size:13px;background:rgba(28,28,30,.7);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:var(--edge)}
+  .kcal b{display:block;font-family:var(--display);font-size:22px;letter-spacing:-.02em}
+
+  .closing{text-align:center;padding:clamp(90px,14vw,160px) 0}
+  .closing h2{font-family:var(--display);font-weight:700;font-size:clamp(44px,6.5vw,88px);line-height:1.04;letter-spacing:-.045em}
+  .closing p{margin:18px auto 0;max-width:34ch;font-size:clamp(21px,1.9vw,26px);color:var(--muted);font-weight:500}
+  .closing .me-actions{justify-content:center}
+
+
+  /* ---- trabajos ---- */
+  .works{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .work{display:flex;flex-direction:column;border-radius:28px;overflow:hidden;background:var(--glass);box-shadow:var(--edge),0 30px 60px -30px rgba(0,0,0,.8);
+    -webkit-backdrop-filter:blur(30px) saturate(160%);backdrop-filter:blur(30px) saturate(160%);transition:transform .45s var(--spring),box-shadow .45s var(--ease)}
+  .work:hover{transform:translateY(-6px);box-shadow:var(--edge),0 40px 80px -30px color-mix(in srgb, var(--c1) 45%, transparent)}
+  .work:active{transform:scale(.985)}
+  .work-shot{aspect-ratio:16/10;overflow:hidden;background:#111}
+  .work-shot img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform 1s var(--ease)}
+  .work:hover .work-shot img{transform:scale(1.04)}
+  .work-copy{display:flex;flex-direction:column;gap:6px;padding:24px 26px 26px;flex:1}
+  .work-cat{font-size:13px;font-weight:600;color:var(--c1)}
+  .work-copy h3{font-family:var(--display);font-size:28px;font-weight:600;letter-spacing:-.025em}
+  .work-copy > p:not(.work-cat){color:var(--muted);font-size:16px;line-height:1.45}
+  .work-copy .btn-link{margin-top:auto;padding-top:10px;font-size:17px}
+  .work:hover .btn-link span{transform:translateX(3px)}
+  .work-cta{justify-content:center;background:linear-gradient(140deg,color-mix(in srgb, var(--c1) 22%, rgba(28,28,30,.7)),color-mix(in srgb, var(--c2) 18%, rgba(28,28,30,.7)))}
+  .work-cta .work-copy{justify-content:center;padding:40px 34px}
+  .work-cta h3{font-size:clamp(30px,3vw,40px);line-height:1.08}
+  .work-cta .btn{align-self:flex-start;margin-top:14px}
+  @media (max-width:760px){ .works{grid-template-columns:1fr} }
+  .top-nav a[aria-current="page"]{color:var(--text)}
+
+  /* aparecer como material */
+  .rv{opacity:0;transform:translateY(18px) scale(.985);filter:blur(8px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease)}
+  .in .rv,.rv.in{opacity:1;transform:none;filter:none}
+  .in .rv:nth-child(2){transition-delay:.08s}.in .rv:nth-child(3){transition-delay:.16s}.in .rv:nth-child(4){transition-delay:.24s}
+
+  @media (max-width:980px){ .tiles{grid-template-columns:1fr 1fr} }
+  @media (max-width:860px){
+    .me{grid-template-columns:1fr;padding-top:96px;min-height:auto}
+    .me-photo{max-width:420px;width:100%;margin-inline:auto}
+    .values,.project{grid-template-columns:1fr}
+    .project-art{min-height:260px}
+  }
+  @media (max-width:560px){ .tiles{grid-template-columns:1fr} .me-actions .btn{width:100%} }
+  @media (prefers-reduced-motion:reduce){ .rv{opacity:1;transform:none;filter:none} .scan{animation:none} .me-photo img{transform:none} }
+</style>
+</head>
+<body>
+<div class="about-bg" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="logo" href="index.html" aria-label="Softmercio, inicio"><span class="logo-dot"></span>Softmercio</a>
+  <nav class="top-nav" aria-label="Principal">
+    <a href="index.html#agentes">Soluciones</a>
+    <a href="sobre-mi.html#trabajos">Trabajos</a>
+    <a href="index.html#planes">Planes</a>
+    <a href="sobre-mi.html" aria-current="page">Quién soy</a>
+    <a href="index.html#contacto">Contacto</a>
+  </nav>
+  <a class="top-cta" href="index.html#contacto">Hablemos</a>
+</header>
+
+<main class="page">
+  <!-- presentación -->
+  <section class="wrap me" data-reveal>
+    <figure class="me-photo rv" style="margin:0">
+      <img src="img/yo.jpg" alt="César, fundador de Softmercio, con chamarra de mezclilla negra y playera a rayas" width="1441" height="1092">
+      <figcaption class="me-tag"><i aria-hidden="true"></i>Disponible para nuevos proyectos</figcaption>
+    </figure>
+    <div>
+      <p class="me-kicker rv">Quién soy</p>
+      <h1 class="rv">Hola, soy César.<br><span class="grad">Hago que tu negocio crezca con código.</span></h1>
+      <p class="me-lead rv">Soy el desarrollador detrás de <b>Softmercio</b>. Creo páginas web rápidas, apps móviles y sistemas hechos <b>exactamente a la medida</b> de lo que necesitas, y uso inteligencia artificial para entregarlos más rápido.</p>
+      <ul class="me-facts rv">
+        <li>📍 Puebla, México</li>
+        <li>Desarrollo web y móvil</li>
+        <li>Sistemas con IA</li>
+      </ul>
+      <div class="me-actions rv">
+        <a class="btn btn-solid" href="https://www.instagram.com/soft.mercio/" target="_blank" rel="noopener">Escríbeme por Instagram</a>
+        <a class="btn-link" href="#trabajos">Ver mis trabajos <span aria-hidden="true">›</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- qué hago -->
+  <section class="wrap block" data-reveal>
+    <div class="block-head">
+      <p class="kicker rv">Qué hago</p>
+      <h2 class="rv">De la idea a algo que funciona.</h2>
+      <p class="rv">Presto servicios de desarrollo de código y diseño de sistemas para negocios que buscan crecer.</p>
+    </div>
+    <div class="tiles">
+      <article class="tile rv">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/><path d="M7 6.5h.01M10 6.5h.01"/></svg>
+        <h3>Páginas web</h3>
+        <p>Sitios modernos y rápidos para que tus clientes te encuentren en Google y te contacten desde su celular.</p>
+      </article>
+      <article class="tile rv">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+        <h3>Apps móviles</h3>
+        <p>Citas, pedidos o clientes frecuentes en una app con el nombre de tu negocio.</p>
+      </article>
+      <article class="tile rv">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><path d="m7 15 4-4 3 3 5-6"/></svg>
+        <h3>Sistemas a medida</h3>
+        <p>Deja las libretas y el Excel: ventas, inventario y reportes en un solo lugar.</p>
+      </article>
+      <article class="tile rv">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 13.9 9l5.6 1.9-5.6 1.9L12 18.5l-1.9-5.7-5.6-1.9L10.1 9z"/></svg>
+        <h3>Automatización con IA</h3>
+        <p>Chatbots que contestan por ti y tareas que se hacen solas. Haz más, en menos tiempo.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- cómo trabajo -->
+  <section class="wrap block" data-reveal>
+    <div class="block-head">
+      <p class="kicker rv">Cómo trabajo</p>
+      <h2 class="rv">Tu proyecto está en buenas manos.</h2>
+    </div>
+    <div class="values">
+      <div class="value rv"><span class="n">01</span><h3>Hecho a tu medida</h3><p>Nada de plantillas genéricas: escucho cómo funciona tu negocio y construyo justo lo que necesitas.</p></div>
+      <div class="value rv"><span class="n">02</span><h3>Rápido gracias a la IA</h3><p>Uso inteligencia artificial en mi proceso para que tu proyecto esté listo en menos tiempo.</p></div>
+      <div class="value rv"><span class="n">03</span><h3>Sin letras chiquitas</h3><p>Precios claros, trato directo conmigo y cotización sin costo antes de empezar.</p></div>
+    </div>
+  </section>
+
+  <!-- trabajos para clientes -->
+  <section class="wrap block" id="trabajos" data-reveal>
+    <div class="block-head">
+      <p class="kicker rv">Trabajos</p>
+      <h2 class="rv">Negocios reales, resultados reales.</h2>
+      <p class="rv">Algunos de los sitios y apps que he construido para mis clientes.</p>
+    </div>
+    <div class="works">
+      <a class="work rv" href="https://nutrementeycuerpo.github.io/" target="_blank" rel="noopener">
+        <div class="work-shot"><img src="img/proyectos/nutre.jpg" alt="Página de inicio del sitio de Nutre Mente & Cuerpo" loading="lazy" width="1280" height="800"></div>
+        <div class="work-copy">
+          <p class="work-cat">Sitio web · Salud</p>
+          <h3>Nutre Mente &amp; Cuerpo</h3>
+          <p>Consultorio de psicología y nutrición en Puebla. El visitante elige su área y llega directo a lo que necesita.</p>
+          <span class="btn-link">Ver sitio <span aria-hidden="true">›</span></span>
+        </div>
+      </a>
+      <a class="work rv" href="https://apps.apple.com/us/app/nutre-mente-cuerpo/id6823785400" target="_blank" rel="noopener">
+        <div class="work-shot"><img src="img/proyectos/nutre-app.jpg" alt="Pantallas de la app Nutre Mente & Cuerpo: balance del día, plan de comidas y rutina de entreno" loading="lazy" width="1280" height="800"></div>
+        <div class="work-copy">
+          <p class="work-cat">App para iPhone · App Store</p>
+          <h3>Nutre Mente &amp; Cuerpo App</h3>
+          <p>Plan de alimentación, registro de comidas con foto, rutinas de entrenamiento y progreso, para los pacientes del consultorio.</p>
+          <span class="btn-link">Ver en el App Store <span aria-hidden="true">›</span></span>
+        </div>
+      </a>
+      <a class="work rv" href="https://turismexa.vercel.app/" target="_blank" rel="noopener">
+        <div class="work-shot"><img src="img/proyectos/turismexa.jpg" alt="Sitio de Turismexa con el titular Pueblos mágicos sobre Cholula y el Popocatépetl" loading="lazy" width="1280" height="800"></div>
+        <div class="work-copy">
+          <p class="work-cat">Sitio web · Turismo</p>
+          <h3>Turismexa</h3>
+          <p>Viajes a Pueblos Mágicos saliendo desde Puebla: destinos, próximas salidas, reservas y exploración en 3D.</p>
+          <span class="btn-link">Ver sitio <span aria-hidden="true">›</span></span>
+        </div>
+      </a>
+      <a class="work rv" href="https://sotanodelbarbero.github.io/" target="_blank" rel="noopener">
+        <div class="work-shot"><img src="img/proyectos/sotano.jpg" alt="Sitio de la barbería Sótano con su logotipo grande y botón para tomar turno" loading="lazy" width="1280" height="800"></div>
+        <div class="work-copy">
+          <p class="work-cat">Sitio web + turnos · Barbería</p>
+          <h3>Sótano del Barbero</h3>
+          <p>Barbería de caballeros sin filas: el cliente toma su turno o agenda su cita desde el celular y llega cuando le toca.</p>
+          <span class="btn-link">Ver sitio <span aria-hidden="true">›</span></span>
+        </div>
+      </a>
+      <a class="work rv" href="https://825autospa.github.io/" target="_blank" rel="noopener">
+        <div class="work-shot"><img src="img/proyectos/autospa.jpg" alt="Intro cinematográfica de 825AutoSpa con una persona lavando un auto a presión" loading="lazy" width="1280" height="800"></div>
+        <div class="work-copy">
+          <p class="work-cat">Sitio web · Autolavado</p>
+          <h3>825AutoSpa</h3>
+          <p>Autolavado y detallado con una experiencia de cine: intro en video con sonido y cada paso del lavado contado con scroll.</p>
+          <span class="btn-link">Ver sitio <span aria-hidden="true">›</span></span>
+        </div>
+      </a>
+      <a class="work work-cta rv" href="index.html#contacto">
+        <div class="work-copy">
+          <p class="work-cat">Tu proyecto</p>
+          <h3>¿Tu negocio es el siguiente?</h3>
+          <p>Cuéntame tu idea y te cotizo sin costo.</p>
+          <span class="btn btn-solid">Pedir cotización</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- proyecto destacado -->
+  <section class="wrap block" data-reveal>
+    <div class="block-head">
+      <p class="kicker rv">Proyecto propio</p>
+      <h2 class="rv">Lo que construyo, lo uso.</h2>
+    </div>
+    <article class="project rv">
+      <div class="project-copy">
+        <p class="kicker">App con IA · Android</p>
+        <h3>Bocado</h3>
+        <p>Foto al plato: le tomas una foto a tu comida y en segundos te dice calorías, proteína, carbohidratos y grasa.</p>
+        <ul>
+          <li>Detecta cada alimento del plato y estima los gramos</li>
+          <li>Tu día completo en un anillo de calorías</li>
+          <li>Metas para volumen, definición o mantenimiento</li>
+          <li>Sugerencias de recetas con IA, gratis para todos</li>
+        </ul>
+        <a class="btn-link" href="https://bocado.site.je" target="_blank" rel="noopener">Conocer Bocado <span aria-hidden="true">›</span></a>
+      </div>
+      <div class="project-art" aria-hidden="true">
+        <div class="plate"></div>
+        <div class="scan"></div>
+        <div class="kcal">Calorías detectadas<b>520 kcal</b></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- cierre -->
+  <section class="wrap closing" data-reveal>
+    <h2 class="rv">¿Platicamos tu idea?</h2>
+    <p class="rv">Mándame un mensaje y te cotizo sin costo.</p>
+    <div class="me-actions rv">
+      <a class="btn btn-solid" href="index.html#contacto">Pedir cotización</a>
+      <a class="btn-link" href="https://www.instagram.com/soft.mercio/" target="_blank" rel="noopener">@soft.mercio en Instagram <span aria-hidden="true">›</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-cols">
+    <nav aria-label="Soluciones"><h4>Soluciones</h4>
+      <a href="index.html#agentes">Agentes de IA</a><a href="index.html#automatizacion">Automatización</a><a href="index.html#analitica">Analítica</a><a href="index.html#medida">Desarrollo a la medida</a></nav>
+    <nav aria-label="Paquetes"><h4>Paquetes</h4>
+      <a href="index.html#planes">Presencia · $899</a><a href="index.html#planes">Negocio · $1,500</a><a href="index.html#planes">Pro · $2,800</a><a href="index.html#planes">A meses · $149/mes</a></nav>
+    <nav aria-label="Softmercio"><h4>Softmercio</h4>
+      <a href="sobre-mi.html">Quién soy</a><a href="sobre-mi.html#trabajos">Trabajos</a><a href="https://www.instagram.com/soft.mercio/" target="_blank" rel="noopener">Instagram</a></nav>
+    <nav aria-label="Contacto"><h4>Contacto</h4>
+      <a href="index.html#contacto">Pedir cotización</a><a href="https://www.instagram.com/soft.mercio/" target="_blank" rel="noopener">@soft.mercio</a><span>Puebla, México</span></nav>
+  </div>
+  <div class="foot-row">
+    <span>Copyright © <span id="year"></span> Softmercio. Todos los derechos reservados.</span>
+    <span>Software y soluciones impulsadas por IA</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  // cada bloque "se materializa" al entrar en pantalla
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .18 });
+  document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
