@@ -2,7 +2,7 @@ import * as THREE from 'three';
 
 /* ---- datos de contacto: cámbialos por los reales ---- */
 const EMAIL = 'contacto@softmercio.com';
-const WHATSAPP = '520000000000'; // código de país + número, sin espacios ni "+"
+const WHATSAPP = '522228997485'; // código de país + número, sin espacios ni "+"
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
